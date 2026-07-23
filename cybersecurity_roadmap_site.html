@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERATOR // Cybersecurity Field Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d100e;
+  --bg-panel:#141813;
+  --bg-panel-2:#1a1f19;
+  --line:#2a3129;
+  --text:#e9e6dc;
+  --text-dim:#9aa295;
+  --text-faint:#5e675c;
+  --amber:#e3a13c;
+  --amber-dim:#8a6526;
+  --teal:#6fa89f;
+  --rust:#c15c3d;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--amber); color:#0d100e;}
+
+/* ---------- scanline / grain overlay ---------- */
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:999; opacity:.035;
+  background-image:repeating-linear-gradient(0deg, #fff 0px, transparent 1px, transparent 2px);
+  mix-blend-mode:overlay;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px;
+  background:rgba(13,16,14,.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.08em;
+}
+.topbar .brand{color:var(--amber); font-weight:600;}
+.topbar .brand span{color:var(--text-faint);}
+.topbar .stat{color:var(--text-dim); display:flex; gap:22px;}
+.topbar .stat b{color:var(--text);}
+@media (max-width:720px){ .topbar .stat{display:none;} }
+
+/* ---------- layout ---------- */
+.shell{ display:flex; min-height:100vh; }
+.sidenav{
+  width:238px; flex-shrink:0;
+  border-right:1px solid var(--line);
+  padding:22px 0;
+  position:sticky; top:49px; align-self:flex-start;
+  height:calc(100vh - 49px);
+  overflow-y:auto;
+}
+.sidenav::-webkit-scrollbar{width:6px;}
+.sidenav::-webkit-scrollbar-thumb{background:var(--line); border-radius:3px;}
+.sidenav a{
+  display:flex; gap:10px; align-items:baseline;
+  padding:7px 24px;
+  color:var(--text-dim);
+  text-decoration:none;
+  font-family:var(--mono);
+  font-size:12.5px;
+  border-left:2px solid transparent;
+  transition:.15s;
+}
+.sidenav a:hover, .sidenav a.active{
+  color:var(--amber); border-left-color:var(--amber); background:rgba(227,161,60,.06);
+}
+.sidenav .idx{color:var(--text-faint); width:20px; flex-shrink:0;}
+.sidenav a:hover .idx, .sidenav a.active .idx{color:var(--amber-dim);}
+.sidenav .divider{
+  margin:16px 24px 8px; font-family:var(--mono); font-size:10px; letter-spacing:.15em;
+  color:var(--text-faint); text-transform:uppercase;
+}
+@media (max-width:900px){ .sidenav{display:none;} }
+
+main{flex:1; min-width:0;}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:88px 48px 64px;
+  max-width:920px;
+  border-bottom:1px solid var(--line);
+}
+.hero .eyebrow{
+  font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:.15em;
+  display:flex; align-items:center; gap:10px; margin-bottom:22px;
+}
+.hero .eyebrow::before{content:"●"; color:var(--rust); animation:blink 1.6s infinite;}
+@keyframes blink{ 50%{opacity:.2;} }
+.hero h1{
+  font-family:var(--mono); font-weight:600;
+  font-size:clamp(30px,5vw,52px);
+  line-height:1.08; letter-spacing:-0.01em;
+  color:var(--text); margin-bottom:20px;
+}
+.hero h1 em{ font-style:normal; color:var(--amber); }
+.hero p.lead{
+  font-size:17px; color:var(--text-dim); max-width:640px; margin-bottom:28px;
+}
+.hero .meta-row{ display:flex; flex-wrap:wrap; gap:12px; }
+.pill{
+  font-family:var(--mono); font-size:11.5px; padding:7px 13px;
+  border:1px solid var(--line); border-radius:3px; color:var(--text-dim);
+  background:var(--bg-panel);
+}
+.pill b{color:var(--amber); font-weight:600;}
+
+/* typed line */
+.typed-wrap{
+  font-family:var(--mono); font-size:13px; color:var(--teal); margin-top:26px;
+  border-top:1px dashed var(--line); padding-top:18px;
+}
+.typed-wrap .prompt::before{content:"$ "; color:var(--amber-dim);}
+#typed-out{border-right:2px solid var(--amber); padding-right:2px;}
+
+/* ---------- section shells ---------- */
+section.block{ padding:56px 48px; max-width:920px; border-bottom:1px solid var(--line); }
+section.block:last-of-type{ border-bottom:none; }
+.block h2{
+  font-family:var(--mono); font-size:22px; color:var(--text); margin-bottom:6px;
+  display:flex; align-items:center; gap:12px;
+}
+.block h2 .n{ color:var(--amber-dim); font-size:14px; }
+.block .sub{ color:var(--text-dim); font-size:14.5px; margin-bottom:28px; max-width:640px; }
+
+/* ---------- phase card ---------- */
+.phase{
+  border:1px solid var(--line); border-radius:6px; margin-bottom:16px;
+  background:var(--bg-panel); overflow:hidden;
+}
+.phase-head{
+  display:flex; align-items:center; gap:16px; padding:18px 20px;
+  cursor:pointer; user-select:none;
+}
+.phase-head .winbtns{ display:flex; gap:6px; flex-shrink:0; }
+.phase-head .winbtns span{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+.wb1{background:#c15c3d55; border:1px solid #c15c3d;}
+.wb2{background:#e3a13c55; border:1px solid #e3a13c;}
+.wb3{background:#6fa89f55; border:1px solid #6fa89f;}
+.phase-head .ptitle{ flex:1; min-width:0; }
+.phase-head .ptitle .num{ font-family:var(--mono); color:var(--amber); font-size:12px; letter-spacing:.1em; }
+.phase-head .ptitle h3{ font-size:16.5px; font-weight:600; color:var(--text); margin-top:2px; }
+.phase-head .ptime{
+  font-family:var(--mono); font-size:11px; color:var(--text-dim);
+  border:1px solid var(--line); border-radius:3px; padding:4px 9px; flex-shrink:0;
+}
+.phase-head .chev{ color:var(--text-faint); transition:transform .25s; flex-shrink:0; }
+.phase.open .chev{ transform:rotate(90deg); color:var(--amber); }
+
+.phase-body{
+  max-height:0; overflow:hidden; transition:max-height .35s ease;
+  border-top:1px solid transparent;
+}
+.phase.open .phase-body{ border-top:1px solid var(--line); }
+.phase-inner{ padding:22px 20px 26px; display:grid; gap:22px; }
+
+.pgrid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+@media (max-width:640px){ .pgrid{grid-template-columns:1fr;} }
+
+.plabel{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:9px; display:block;
+}
+.plabel.amber{ color:var(--amber); }
+.plist{ list-style:none; display:grid; gap:7px; }
+.plist li{
+  font-size:13.5px; color:var(--text-dim); padding-left:16px; position:relative;
+}
+.plist li::before{ content:"›"; position:absolute; left:0; color:var(--amber-dim); }
+.objective{
+  font-size:14px; color:var(--text); background:var(--bg-panel-2);
+  border-left:2px solid var(--amber); padding:12px 14px; border-radius:0 4px 4px 0;
+}
+.chips{ display:flex; flex-wrap:wrap; gap:7px; }
+.chip{
+  font-family:var(--mono); font-size:11px; color:var(--text-dim);
+  border:1px solid var(--line); padding:4px 9px; border-radius:12px;
+}
+
+/* checklist */
+.checklist{ display:grid; gap:8px; }
+.chk{
+  display:flex; align-items:flex-start; gap:10px; font-size:13.5px; color:var(--text-dim);
+  cursor:pointer;
+}
+.chk input{ appearance:none; width:15px; height:15px; margin-top:2px; flex-shrink:0;
+  border:1px solid var(--line); border-radius:3px; background:var(--bg); cursor:pointer; position:relative;
+}
+.chk input:checked{ background:var(--amber); border-color:var(--amber); }
+.chk input:checked::after{ content:"✓"; position:absolute; top:-3px; left:1.5px; font-size:11px; color:#0d100e; font-weight:700; }
+.chk input:checked + span{ color:var(--text); text-decoration:line-through; text-decoration-color:var(--text-faint); }
+
+.milestone{
+  font-family:var(--mono); font-size:12.5px; color:var(--rust);
+  border:1px dashed #c15c3d55; padding:10px 13px; border-radius:4px; background:#c15c3d0a;
+}
+.milestone b{ color:var(--amber); }
+
+/* ---------- fork ---------- */
+.fork{
+  display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:8px;
+}
+@media (max-width:640px){ .fork{grid-template-columns:1fr;} }
+.fork-card{
+  border:1px solid var(--line); border-radius:6px; padding:20px; background:var(--bg-panel);
+}
+.fork-card h4{ font-family:var(--mono); color:var(--amber); font-size:14px; margin-bottom:12px; }
+.fork-card ul{ list-style:none; display:grid; gap:8px; }
+.fork-card li{ font-size:13.5px; color:var(--text-dim); padding-left:14px; position:relative; }
+.fork-card li::before{ content:"—"; position:absolute; left:0; color:var(--text-faint); }
+
+/* ---------- table ---------- */
+.tbl-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:6px; }
+table{ width:100%; border-collapse:collapse; font-size:13px; min-width:640px; }
+th{
+  font-family:var(--mono); text-align:left; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--teal); background:var(--bg-panel-2); padding:12px 14px; border-bottom:1px solid var(--line);
+}
+td{ padding:12px 14px; border-bottom:1px solid var(--line); color:var(--text-dim); vertical-align:top; }
+tr:last-child td{ border-bottom:none; }
+td.strong{ color:var(--text); font-family:var(--mono); font-size:12.5px; }
+tr:hover td{ background:rgba(227,161,60,.035); }
+
+/* ---------- weekly grid ---------- */
+.week-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media (max-width:640px){ .week-grid{grid-template-columns:1fr 1fr;} }
+.week-card{
+  border:1px solid var(--line); border-radius:6px; padding:16px; background:var(--bg-panel);
+}
+.week-card .day{ font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:.1em; margin-bottom:8px; }
+.week-card .desc{ font-size:13px; color:var(--text-dim); margin-bottom:8px; }
+.week-card .time{ font-family:var(--mono); font-size:11px; color:var(--text-faint); }
+
+/* progress bar */
+.progress-wrap{
+  padding:20px 48px; border-bottom:1px solid var(--line);
+  position:sticky; top:49px; z-index:40; background:rgba(13,16,14,.96); backdrop-filter:blur(6px);
+}
+.progress-label{ font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-bottom:8px; display:flex; justify-content:space-between; }
+.progress-label b{ color:var(--amber); }
+.progress-track{ height:6px; background:var(--bg-panel-2); border-radius:3px; overflow:hidden; border:1px solid var(--line); }
+.progress-fill{ height:100%; background:linear-gradient(90deg,var(--amber-dim),var(--amber)); width:0%; transition:width .4s ease; }
+@media (max-width:900px){ .progress-wrap{ position:static; } }
+
+footer{ padding:40px 48px 70px; font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+footer .prompt::before{ content:"$ "; color:var(--amber-dim); }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<div class="topbar">
+  <div class="brand">OPERATOR<span> // cybersecurity_roadmap.exe</span></div>
+  <div class="stat">
+    <span>PACE <b>5–7 hrs/wk</b></span>
+    <span>ETA <b>~24–30 mo</b></span>
+    <span>PHASES <b>13</b></span>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label"><span>MISSION PROGRESS — <span id="prog-count">0</span> of <span id="prog-total">0</span> readiness items checked</span><b id="prog-pct">0%</b></div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+
+<div class="shell">
+  <nav class="sidenav" id="sidenav">
+    <div class="divider">Briefing</div>
+    <a href="#hero"><span class="idx">·</span>Overview</a>
+    <div class="divider">Phases</div>
+    <a href="#phase-0"><span class="idx">00</span>Computer Foundations</a>
+    <a href="#phase-1"><span class="idx">01</span>Networking</a>
+    <a href="#phase-2"><span class="idx">02</span>Linux Mastery</a>
+    <a href="#phase-3"><span class="idx">03</span>Python for Sec</a>
+    <a href="#phase-4"><span class="idx">04</span>Sec Fundamentals</a>
+    <a href="#phase-5"><span class="idx">05</span>Ethical Hacking</a>
+    <a href="#phase-6"><span class="idx">06</span>Web Security</a>
+    <a href="#phase-7"><span class="idx">07</span>Active Directory</a>
+    <a href="#phase-8"><span class="idx">08</span>Cloud Security</a>
+    <a href="#fork"><span class="idx">⚡</span>Fork Point</a>
+    <a href="#phase-9"><span class="idx">09</span>Blue Team</a>
+    <a href="#phase-10"><span class="idx">10</span>Red Team</a>
+    <a href="#phase-11"><span class="idx">11</span>AI in Sec</a>
+    <a href="#phase-12"><span class="idx">12</span>Career Prep</a>
+    <div class="divider">Reference</div>
+    <a href="#certs"><span class="idx">·</span>Certifications</a>
+    <a href="#checklist"><span class="idx">·</span>Final Checklist</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="eyebrow">MISSION BRIEF — BEGINNER TO EMPLOYABLE</div>
+      <h1>Zero to <em>Cybersecurity Professional</em>,<br>one 1‑hour sprint at a time.</h1>
+      <p class="lead">A complete 13-phase field roadmap built for 5–7 hours a week: SOC Analyst, Junior Penetration Tester, or Security Analyst-ready, with labs, projects, and a portfolio built in as you go.</p>
+      <div class="meta-row">
+        <div class="pill">Total time · <b>~24–30 months</b></div>
+        <div class="pill">Weekly load · <b>5–7 hrs</b></div>
+        <div class="pill">Phases · <b>13</b></div>
+        <div class="pill">Track fork · <b>Blue / Red Team</b></div>
+      </div>
+      <div class="typed-wrap">
+        <span class="prompt">whoami --goal</span><br>
+        <span id="typed-out"></span>
+      </div>
+    </section>
+
+    <!-- PHASE 0 -->
+    <section class="block" id="phase-0">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 00</div><h3>Computer Foundations</h3></div>
+          <div class="ptime">3–4 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Understand what actually happens inside a computer and OS well enough that later networking/security concepts aren't "magic."</div>
+            <div class="chips"><span class="chip">Hardware</span><span class="chip">Windows fundamentals</span><span class="chip">Linux basics</span><span class="chip">Filesystems</span><span class="chip">Virtual machines</span><span class="chip">CLI</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Install VirtualBox; build a Windows + Kali/Ubuntu VM</li>
+                <li>Host-only + NAT network between two VMs, ping test</li>
+                <li>Navigate Linux filesystem via terminal only, 30 min</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Projects</span><ul class="plist">
+                <li>Lab notebook repo — home lab setup + network diagram</li>
+                <li>Break your Linux VM (delete a system file), then fix it</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">Professor Messer IT Fundamentals</span><span class="chip">Linux Journey</span><span class="chip">Cisco Skills for All</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> build, snapshot, and network two VMs from scratch without a tutorial open.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>Can install and configure a VM unaided</span></label>
+                <label class="chk"><input type="checkbox"><span>Comfortable moving/copying/deleting files via terminal, Windows &amp; Linux</span></label>
+                <label class="chk"><input type="checkbox"><span>Understands the difference between an OS process and a service</span></label>
+                <label class="chk"><input type="checkbox"><span>GitHub account created, lab notebook repo started</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 1 -->
+    <section class="block" id="phase-1">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 01</div><h3>Networking</h3></div>
+          <div class="ptime">5–6 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Understand how data actually moves across networks — the single most important theory phase for offense and defense alike.</div>
+            <div class="chips"><span class="chip">OSI / TCP-IP</span><span class="chip">DNS</span><span class="chip">HTTP/HTTPS</span><span class="chip">Routing &amp; switching</span><span class="chip">Firewalls</span><span class="chip">Wireshark</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Capture &amp; analyze home traffic in Wireshark</li>
+                <li>Build a pfSense firewall VM, write allow/deny rules</li>
+                <li>Hand-subnet 20 CIDR blocks, no calculator</li>
+                <li>SSH into a VM using key-based auth</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Projects</span><ul class="plist">
+                <li>Packet analysis report of a normal browsing session</li>
+                <li>Network troubleshooting write-up: break DNS/routing, then fix &amp; document</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">Professor Messer Network+</span><span class="chip">Cisco Skills for All</span><span class="chip">PracticalNetworking.net</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> explain a full HTTPS request lifecycle from memory, with a diagram.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>Can subnet a /24 on paper in under 2 minutes</span></label>
+                <label class="chk"><input type="checkbox"><span>Can identify DNS, TCP handshake, HTTP, TLS in a raw pcap unaided</span></label>
+                <label class="chk"><input type="checkbox"><span>Understands firewall rule vs. routing rule, practically</span></label>
+                <label class="chk"><input type="checkbox"><span>Packet analysis report published to GitHub</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="block" id="phase-2">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 02</div><h3>Linux Mastery</h3></div>
+          <div class="ptime">4–5 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Become fast and confident in Linux — nearly every security tool assumes this.</div>
+            <div class="chips"><span class="chip">Bash</span><span class="chip">Permissions</span><span class="chip">Processes</span><span class="chip">Cron</span><span class="chip">grep / sed / awk</span><span class="chip">Shell scripting</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Create users/groups matching a permissions scenario</li>
+                <li>Cron job for a nightly backup script</li>
+                <li>Extract lines from a 10,000-line log with grep/awk/sed</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Projects</span><ul class="plist">
+                <li>Automation script: disk, processes, failed logins → report</li>
+                <li>Hardening checklist script auditing 10 basic rules</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">OverTheWire: Bandit</span><span class="chip">Linux Journey</span><span class="chip">The Linux Command Line (free book)</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> write a 50+ line Bash script from scratch, unaided, with error handling.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>Finished all OverTheWire Bandit levels</span></label>
+                <label class="chk"><input type="checkbox"><span>Can write a script with a loop, conditional, and function unaided</span></label>
+                <label class="chk"><input type="checkbox"><span>Understands SUID/SGID and why they matter for privesc</span></label>
+                <label class="chk"><input type="checkbox"><span>Automation script published on GitHub with README</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section class="block" id="phase-3">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 03</div><h3>Python for Cybersecurity</h3></div>
+          <div class="ptime">6–7 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Learn only the Python needed to build and understand security tooling — not general software engineering.</div>
+            <div class="chips"><span class="chip">requests</span><span class="chip">regex</span><span class="chip">sockets</span><span class="chip">automation</span><span class="chip">multithreading</span></div>
+            <div><span class="plabel">Build these six tools, in order</span><ul class="plist">
+              <li>Password generator (custom length/charset)</li>
+              <li>Hash checker (compute + compare file hashes)</li>
+              <li>TCP port scanner using <code>socket</code></li>
+              <li>Log analyzer — flag SSH brute-force patterns</li>
+              <li>Web scraper with <code>requests</code> + BeautifulSoup</li>
+              <li>Network scanner — ping sweep + open port detection</li>
+            </ul></div>
+            <div><span class="plabel amber">Mini Project</span><p style="font-size:13.5px;color:var(--text-dim)">Package all six into one "toolkit" repo with a shared CLI menu — flagship portfolio piece.</p></div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">Automate the Boring Stuff (free)</span><span class="chip">Black Hat Python (book)</span><span class="chip">freeCodeCamp Python</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> build the port scanner from a blank file in under 45 min, unaided.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>All 6 tools built, working, on GitHub with README + usage examples</span></label>
+                <label class="chk"><input type="checkbox"><span>Comfortable with requests, socket, and re modules unaided</span></label>
+                <label class="chk"><input type="checkbox"><span>Can explain your own port scanner's code line by line</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 4 -->
+    <section class="block" id="phase-4">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 04</div><h3>Cybersecurity Fundamentals</h3></div>
+          <div class="ptime">4 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Build the conceptual vocabulary and mental models every certification and interview will test.</div>
+            <div class="chips"><span class="chip">CIA Triad</span><span class="chip">Risk mgmt</span><span class="chip">Cryptography</span><span class="chip">Vuln mgmt</span><span class="chip">NIST IR lifecycle</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Hash a file, demonstrate the avalanche effect</li>
+                <li>Generate a keypair, encrypt/decrypt with OpenSSL</li>
+                <li>Map a mock incident to the 6 NIST IR phases</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Projects</span><ul class="plist">
+                <li>One-page risk assessment for a fictional business</li>
+                <li>Blog post: CIA Triad explained via a bank-vault analogy</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">Google Cybersecurity Certificate</span><span class="chip">Professor Messer Security+</span><span class="chip">NIST CSF (official)</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> explain vulnerability vs. threat vs. risk from memory, with an original example each.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>Risk assessment project completed and published</span></label>
+                <label class="chk"><input type="checkbox"><span>Can explain symmetric vs. asymmetric encryption with an analogy</span></label>
+                <label class="chk"><input type="checkbox"><span>Comfortable with NIST IR lifecycle terminology</span></label>
+                <label class="chk"><input type="checkbox"><span>70%+ on a practice Security+ quiz</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 5 -->
+    <section class="block" id="phase-5">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 05</div><h3>Ethical Hacking</h3></div>
+          <div class="ptime">8–10 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Learn the full attack lifecycle against intentionally vulnerable machines, safely and legally.</div>
+            <div class="chips"><span class="chip">Recon</span><span class="chip">Nmap</span><span class="chip">Metasploit</span><span class="chip">Privesc</span><span class="chip">Reporting</span><span class="chip">Burp Suite</span><span class="chip">Hydra / Hashcat</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Full Nmap methodology: stealth → version → script scan</li>
+                <li>Enumerate SMB shares with Enum4Linux</li>
+                <li>Crack a hash with John the Ripper / Hashcat</li>
+                <li>Exploit a known CVE with Metasploit on Metasploitable2</li>
+                <li>Run LinPEAS, identify a privesc path</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Projects</span><ul class="plist">
+                <li>Complete 10 TryHackMe "Easy" boxes end-to-end</li>
+                <li>One full professional pentest report on a retired box</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">TryHackMe — Jr Pentester path</span><span class="chip">HTB Academy</span><span class="chip">PNPT course materials</span><span class="chip">HackTricks</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> root/complete an Easy-rated HTB machine, no walkthrough, under 3 hours.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>10+ Easy-rated boxes completed independently</span></label>
+                <label class="chk"><input type="checkbox"><span>One full professional pentest report written &amp; published</span></label>
+                <label class="chk"><input type="checkbox"><span>Comfortable with recon → exploit → privesc → report, no walkthrough</span></label>
+                <label class="chk"><input type="checkbox"><span>Can explain why each exploit works, not just how to run it</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 6 -->
+    <section class="block" id="phase-6">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 06</div><h3>Web Security</h3></div>
+          <div class="ptime">5–6 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Specialize in the vulnerability class most bug bounty and web pentest work is built on.</div>
+            <div class="chips"><span class="chip">OWASP Top 10</span><span class="chip">SQLi</span><span class="chip">XSS</span><span class="chip">SSRF</span><span class="chip">JWT</span><span class="chip">API security</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>PortSwigger Academy labs for each OWASP Top 10 category</li>
+                <li>Find + exploit SQLi manually, then with Burp Suite</li>
+                <li>Forge a JWT with a weak signing key</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Projects</span><ul class="plist">
+                <li>Write-ups of 5 self-solved PortSwigger labs</li>
+                <li>Recon-only bug bounty practice run on a real scope</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">PortSwigger Web Security Academy</span><span class="chip">OWASP Top 10 (official)</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> identify and exploit 8+ of the OWASP Top 10, hands-on, unaided.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>Apprentice + most Practitioner PortSwigger labs completed</span></label>
+                <label class="chk"><input type="checkbox"><span>5 write-ups published</span></label>
+                <label class="chk"><input type="checkbox"><span>Comfortable with Burp Repeater/Intruder unguided</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 7 -->
+    <section class="block" id="phase-7">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 07</div><h3>Active Directory</h3></div>
+          <div class="ptime">4–5 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Learn Windows enterprise environment attacks — the backbone of most real internal pentests.</div>
+            <div class="chips"><span class="chip">Kerberos</span><span class="chip">LDAP</span><span class="chip">SMB</span><span class="chip">BloodHound</span><span class="chip">Impacket</span><span class="chip">Responder</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Build a small AD lab (DC + 1–2 workstation VMs)</li>
+                <li>Enumerate with BloodHound, find an attack path visually</li>
+                <li>Kerberoast a weak service account</li>
+                <li>Lateral movement with Impacket in the lab</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Project</span><ul class="plist">
+                <li>Full AD attack-chain write-up: foothold → BloodHound → privesc → domain admin, + defensive recs</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">TryHackMe Attacktive Directory</span><span class="chip">HTB Academy AD module</span><span class="chip">ired.team</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> go from standard domain user to Domain Admin in your own lab, explaining each step.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>Built a working AD lab from scratch</span></label>
+                <label class="chk"><input type="checkbox"><span>Completed full domain-user-to-admin chain independently</span></label>
+                <label class="chk"><input type="checkbox"><span>Write-up published with offense + defensive mitigations</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 8 -->
+    <section class="block" id="phase-8">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 08</div><h3>Cloud Security</h3></div>
+          <div class="ptime">4 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Understand cloud-native risk — nearly every modern company runs infrastructure here.</div>
+            <div class="chips"><span class="chip">AWS IAM</span><span class="chip">S3</span><span class="chip">Docker</span><span class="chip">Kubernetes basics</span><span class="chip">Shared responsibility</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Misconfigure an S3 bucket public, find it, then fix it</li>
+                <li>Write an over-permissive IAM policy, then tighten it</li>
+                <li>Build &amp; break a misconfigured Docker container</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Project</span><ul class="plist">
+                <li>"Cloud misconfiguration audit" — 5 common AWS mistakes, detect + fix</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">AWS Skill Builder</span><span class="chip">TryHackMe AWS Cloud Security</span><span class="chip">flAWS.cloud</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> explain the shared responsibility model + demonstrate one real IAM privesc in a lab.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>Completed flAWS.cloud levels</span></label>
+                <label class="chk"><input type="checkbox"><span>Demonstrated an IAM misconfiguration exploit + fix in own AWS account</span></label>
+                <label class="chk"><input type="checkbox"><span>Comfortable explaining shared responsibility model</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORK -->
+    <section class="block" id="fork">
+      <h2><span class="n">⚡</span>Fork Point — Choose Your Track</h2>
+      <p class="sub">Around month 14. Spend one week lightly sampling each before committing — a clear specialty makes a junior portfolio far more competitive than a shallow spread across both.</p>
+      <div class="fork">
+        <div class="fork-card">
+          <h4>🔵 Blue Team — if you like…</h4>
+          <ul>
+            <li>Investigation, pattern-finding, being the "detective"</li>
+            <li>A steady SOC/analyst career ladder</li>
+            <li>Writing detection logic, doing forensics</li>
+          </ul>
+        </div>
+        <div class="fork-card">
+          <h4>🔴 Red Team — if you like…</h4>
+          <ul>
+            <li>Creative exploitation, thinking like an attacker</li>
+            <li>Project-based consulting/pentest work</li>
+            <li>Writing exploits, running red team ops</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 9 -->
+    <section class="block" id="phase-9">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 09</div><h3>Blue Team</h3></div>
+          <div class="ptime">6–8 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Learn to detect, investigate, and respond to the attacks you learned to perform in Phases 5–7.</div>
+            <div class="chips"><span class="chip">Splunk</span><span class="chip">SIEM</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">Threat hunting</span><span class="chip">Sigma rules</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Install Splunk free, write 5 detection searches (SPL)</li>
+                <li>Investigate a simulated attack in LetsDefend end-to-end</li>
+                <li>Map a real attack chain onto MITRE ATT&amp;CK</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Projects</span><ul class="plist">
+                <li>3 original Sigma detection rules for attacks you performed earlier</li>
+                <li>Full incident investigation report from a LetsDefend scenario</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">LetsDefend</span><span class="chip">Blue Team Labs Online</span><span class="chip">MITRE ATT&amp;CK (official)</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> take a raw log excerpt, identify the technique, map to MITRE ATT&amp;CK, write a summary — unaided.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>3 original Sigma rules written and published</span></label>
+                <label class="chk"><input type="checkbox"><span>5+ LetsDefend/CyberDefenders investigations completed</span></label>
+                <label class="chk"><input type="checkbox"><span>Comfortable navigating the MITRE ATT&amp;CK matrix</span></label>
+                <label class="chk"><input type="checkbox"><span>Splunk SPL query writing without reference</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 10 -->
+    <section class="block" id="phase-10">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 10</div><h3>Red Team <span style="color:var(--text-faint);font-weight:400;font-size:12px;">(alternate track)</span></h3></div>
+          <div class="ptime">6–8 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Move from single-machine exploitation to full adversary emulation.</div>
+            <div class="chips"><span class="chip">C2 frameworks</span><span class="chip">OPSEC</span><span class="chip">Phishing sims</span><span class="chip">Purple teaming</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Stand up a C2 (Sliver) and run a campaign vs. your AD lab</li>
+                <li>Build a phishing simulation in your own lab domain</li>
+                <li>Purple team: attack, then check if Phase 9 detections fired</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Project</span><ul class="plist">
+                <li>Adversary emulation report modeled on a known APT's public TTPs</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">TCM Security red team courses</span><span class="chip">MITRE CALDERA</span><span class="chip">Red Team Village talks</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> run a full C2 attack chain end-to-end in your lab, then write the engagement report.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>Full C2 campaign executed against own lab end-to-end</span></label>
+                <label class="chk"><input type="checkbox"><span>Purple team cross-check completed and documented</span></label>
+                <label class="chk"><input type="checkbox"><span>Adversary emulation report published</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 11 -->
+    <section class="block" id="phase-11">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 11</div><h3>AI in Cybersecurity</h3></div>
+          <div class="ptime">2–3 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Understand how AI/LLMs intersect with security work today — an increasing differentiator in interviews.</div>
+            <div class="chips"><span class="chip">Prompt engineering</span><span class="chip">LLM security</span><span class="chip">AI-assisted triage</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Labs</span><ul class="plist">
+                <li>Script that uses an LLM API to summarize/triage log batches</li>
+                <li>Prompt an LLM to help draft a Sigma rule</li>
+              </ul></div>
+              <div><span class="plabel amber">Mini Project</span><ul class="plist">
+                <li>"AI-assisted SOC triage" tool — draft severity on sample alerts (human-reviewed)</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">OWASP Top 10 for LLM Apps</span><span class="chip">promptingguide.ai</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> one working AI-assisted security tool built, failure modes understood.</div>
+            <div>
+              <span class="plabel amber">Readiness Checklist</span>
+              <div class="checklist">
+                <label class="chk"><input type="checkbox"><span>One working AI-assisted tool built and published</span></label>
+                <label class="chk"><input type="checkbox"><span>Can explain prompt injection as a vulnerability class</span></label>
+                <label class="chk"><input type="checkbox"><span>Comfortable calling an LLM API from Python</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 12 -->
+    <section class="block" id="phase-12">
+      <div class="phase" data-phase>
+        <div class="phase-head" data-toggle>
+          <div class="winbtns"><span class="wb1"></span><span class="wb2"></span><span class="wb3"></span></div>
+          <div class="ptitle"><div class="num">PHASE 12</div><h3>Career Preparation</h3></div>
+          <div class="ptime">4–6 wks</div>
+          <div class="chev">▸</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-inner">
+            <div class="objective">Convert 14+ months of learning into interviews and an offer.</div>
+            <div class="chips"><span class="chip">Resume</span><span class="chip">LinkedIn</span><span class="chip">Mock interviews</span><span class="chip">CTFs</span><span class="chip">Bug bounty</span></div>
+            <div class="pgrid">
+              <div><span class="plabel">Do This</span><ul class="plist">
+                <li>One-page, achievement-framed resume, tailored per role</li>
+                <li>Pin 4–6 best repos on GitHub</li>
+                <li>5+ mock interviews (networking, Linux, project walkthroughs)</li>
+                <li>2+ live CTFs, 1+ bug bounty report submitted</li>
+              </ul></div>
+              <div><span class="plabel amber">Target Roles</span><ul class="plist">
+                <li>SOC Analyst</li><li>Junior Penetration Tester</li><li>Security Analyst</li>
+                <li>Incident Response Analyst</li><li>Cloud Security Associate</li>
+              </ul></div>
+            </div>
+            <div><span class="plabel">Resources</span><div class="chips">
+              <span class="chip">The Cyber Mentor (TCM Security)</span><span class="chip">r/cybersecurity</span><span class="chip">Levels.fyi</span>
+            </div></div>
+            <div class="milestone"><b>Milestone —</b> applied to 20+ tailored roles; can walk through any GitHub project in under 5 minutes.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEKLY TEMPLATE -->
+    <section class="block" id="weekly">
+      <h2><span class="n">◆</span>Weekly Sprint Template</h2>
+      <p class="sub">The default rhythm running underneath every phase. Every 4th week is a review week — no new material, spaced repetition of the last 3 weeks instead.</p>
+      <div class="week-grid">
+        <div class="week-card"><div class="day">MON</div><div class="desc">Theory / new concept</div><div class="time">1–1.5 hr</div></div>
+        <div class="week-card"><div class="day">WED</div><div class="desc">Hands-on lab</div><div class="time">1.5–2 hr</div></div>
+        <div class="week-card"><div class="day">FRI</div><div class="desc">Practical challenge / CTF-style</div><div class="time">1.5–2 hr</div></div>
+        <div class="week-card"><div class="day">WEEKEND</div><div class="desc">Mini project / write-up / review</div><div class="time">1–1.5 hr</div></div>
+      </div>
+    </section>
+
+    <!-- CERTS -->
+    <section class="block" id="certs">
+      <h2><span class="n">◆</span>Certification Path</h2>
+      <p class="sub">Security+ plus one practical cert outperforms a stack of unrelated certificates for entry-level applications. Don't over-certify early.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Cert</th><th>When</th><th>Cost</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">1</td><td>Google Cybersecurity Certificate</td><td>During Phase 4</td><td>~$49/mo</td><td>Good entry signal</td></tr>
+            <tr><td class="strong">2</td><td>CompTIA ITF+ <em>(optional)</em></td><td>Skip if Phase 0 solid</td><td>~$100</td><td>Only if zero IT background</td></tr>
+            <tr><td class="strong">3</td><td>CompTIA Network+</td><td>After Phase 1</td><td>~$358</td><td>Solid for helpdesk/SOC-adjacent</td></tr>
+            <tr><td class="strong">4</td><td>CompTIA Security+</td><td>After Phase 4</td><td>~$392</td><td>Most-requested entry cert</td></tr>
+            <tr><td class="strong">5</td><td>eJPT (INE)</td><td>After Phase 5</td><td>~$200</td><td>Good for junior pentest roles</td></tr>
+            <tr><td class="strong">6</td><td>PNPT (TCM Security)</td><td>After Phase 7</td><td>~$399</td><td>Fully practical, well-respected</td></tr>
+            <tr><td class="strong">7</td><td>CySA+</td><td>After Phase 9 (blue)</td><td>~$392</td><td>Strong for SOC Analyst II</td></tr>
+            <tr><td class="strong">8</td><td>Security Blue Team L1</td><td>After Phase 9</td><td>~$450</td><td>Hands-on, well-regarded for SOC</td></tr>
+            <tr><td class="strong">9</td><td>OSCP</td><td>6–12 mo after Phase 7/10</td><td>~$1,749</td><td>Gold standard for pentest</td></tr>
+            <tr><td class="strong">10</td><td>CISSP</td><td>Years into career</td><td>~$749</td><td>Senior/management-level only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FINAL CHECKLIST -->
+    <section class="block" id="checklist">
+      <h2><span class="n">◆</span>Career Readiness — Final Checklist</h2>
+      <p class="sub">Before applying for internships or full-time roles.</p>
+      <div class="pgrid">
+        <div>
+          <span class="plabel amber">Skills &amp; Certs</span>
+          <div class="checklist">
+            <label class="chk"><input type="checkbox"><span>Full attack methodology demonstrated independently</span></label>
+            <label class="chk"><input type="checkbox"><span>Linux CLI, Python, Wireshark comfort</span></label>
+            <label class="chk"><input type="checkbox"><span>Track specialization with hands-on evidence</span></label>
+            <label class="chk"><input type="checkbox"><span>Security+ minimum baseline</span></label>
+            <label class="chk"><input type="checkbox"><span>One practical/hands-on cert matching your track</span></label>
+          </div>
+        </div>
+        <div>
+          <span class="plabel amber">Portfolio &amp; Search</span>
+          <div class="checklist">
+            <label class="chk"><input type="checkbox"><span>4–6 polished, documented GitHub repos</span></label>
+            <label class="chk"><input type="checkbox"><span>1 professional pentest OR incident report</span></label>
+            <label class="chk"><input type="checkbox"><span>5+ CTF write-ups, 6+ blog posts</span></label>
+            <label class="chk"><input type="checkbox"><span>Tailored resume + active LinkedIn</span></label>
+            <label class="chk"><input type="checkbox"><span>5+ mock interviews, 20+ applications sent</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="prompt">roadmap --status</div>
+      <div style="margin-top:8px; color:var(--text-dim)">Built for a 5–7 hr/week self-directed track. Progress is tracked locally in this page only — nothing is saved between visits.</div>
+    </footer>
+  </main>
+</div>
+
+<script>
+// accordion
+document.querySelectorAll('[data-toggle]').forEach(head=>{
+  head.addEventListener('click', ()=>{
+    const phase = head.closest('.phase');
+    const body = phase.querySelector('.phase-body');
+    const isOpen = phase.classList.contains('open');
+    if(isOpen){
+      body.style.maxHeight = null;
+      phase.classList.remove('open');
+    } else {
+      phase.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  });
+});
+
+// open phase 0 by default
+window.addEventListener('load', ()=>{
+  const first = document.querySelector('[data-phase]');
+  if(first){
+    first.classList.add('open');
+    const body = first.querySelector('.phase-body');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+  updateProgress();
+});
+
+// progress tracker
+function updateProgress(){
+  const boxes = document.querySelectorAll('.checklist input[type=checkbox]');
+  const checked = document.querySelectorAll('.checklist input[type=checkbox]:checked');
+  document.getElementById('prog-count').textContent = checked.length;
+  document.getElementById('prog-total').textContent = boxes.length;
+  const pct = boxes.length ? Math.round((checked.length/boxes.length)*100) : 0;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+document.addEventListener('change', e=>{
+  if(e.target.matches('.checklist input[type=checkbox]')) updateProgress();
+});
+
+// re-measure open accordions on checkbox toggle (content height doesn't change, but safe)
+document.querySelectorAll('.checklist input').forEach(cb=>{
+  cb.addEventListener('change', ()=>{
+    const body = cb.closest('.phase-body');
+    if(body) body.style.maxHeight = body.scrollHeight + 'px';
+  });
+});
+
+// sidenav active state on scroll
+const sections = document.querySelectorAll('main [id]');
+const navLinks = document.querySelectorAll('.sidenav a');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(a=>a.classList.remove('active'));
+      const link = document.querySelector('.sidenav a[href="#'+entry.target.id+'"]');
+      if(link) link.classList.add('active');
+    }
+  });
+},{ rootMargin:'-20% 0px -70% 0px' });
+sections.forEach(s=>obs.observe(s));
+
+// typed intro line
+const line = "become employable in cybersecurity, 5-7 hours a week, no shortcuts.";
+let i=0;
+const out = document.getElementById('typed-out');
+function typeLoop(){
+  if(i<=line.length){
+    out.textContent = line.slice(0,i);
+    i++;
+    setTimeout(typeLoop, 32);
+  }
+}
+typeLoop();
+</script>
+
+</body>
+</html>
